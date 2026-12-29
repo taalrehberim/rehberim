@@ -65,14 +65,14 @@ mobile.addEventListener('change',()=>setMenu(false));window.addEventListener('ha
 })();</script><style id="rehber-kus-style">
 #rehberKus{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:12;display:flex;align-items:flex-end;flex-direction:column;gap:8px;font-family:system-ui,sans-serif}
 #rehberKus[hidden],#rehberKus [hidden]{display:none!important}
-#rehberKus.rk-career{bottom:82px}
+#rehberKus.rk-career{bottom:90px}
 #rehberKus .rk-toggle{display:flex;align-items:center;gap:7px;border:2px solid #e8c77f;background:#14254b;color:#fff!important;padding:5px 11px 5px 5px;border-radius:48px;box-shadow:0 6px 20px #14254b40;min-height:54px;cursor:pointer;line-height:1.1;transition:transform .2s}
 #rehberKus .rk-toggle:hover{transform:translateY(-3px)}
 #rehberKus .rk-label{display:grid;gap:4px;font-weight:800;text-align:left;font-size:13px;white-space:nowrap}
 #rehberKus .rk-label small{font-size:10px;color:#e8c77f;font-weight:650}
-#rehberKus .rk-owl{display:block;width:55px;height:55px;overflow:visible;flex:none;animation:rk-bob 1.9s ease-in-out 2}
-#rehberKus .rk-wing{transform-origin:54px 52px;transform-box:view-box;animation:rk-wave .8s ease-in-out 4}
-#rehberKus .rk-eyes{transform-origin:34px 31px;transform-box:view-box;animation:rk-blink 3.4s 1}
+#rehberKus .rk-owl{display:block;width:64px;height:64px;overflow:visible;flex:none;animation:rk-bob 1.9s ease-in-out 2}
+#rehberKus .rk-wing{transform-origin:62px 51px;transform-box:view-box;animation:rk-wave .8s ease-in-out 4}
+#rehberKus .rk-eyes{transform-origin:36px 33px;transform-box:view-box;animation:rk-blink 3.4s 1}
 #rehberKus .rk-toggle:hover .rk-wing{animation:rk-wave .8s ease-in-out 2}
 #rehberKus .rk-panel{position:absolute;bottom:calc(100% + 8px);right:0;width:280px;max-width:calc(100vw - 30px);max-height:65vh;overflow:auto;border:1px solid var(--line,#dde0ea);border-radius:19px;background:var(--surface,#fff);color:var(--ink,#172849);box-shadow:0 12px 36px #14254b45;padding:13px;text-align:left}
 #rehberKus .rk-panel-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px}
@@ -86,36 +86,39 @@ mobile.addEventListener('change',()=>setMenu(false));window.addEventListener('ha
 @keyframes rk-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes rk-wave{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-22deg)}}
 @keyframes rk-blink{0%,85%,92%,100%{transform:scaleY(1)}88%{transform:scaleY(.13)}}
-@media(max-width:650px){#rehberKus{right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom))}#rehberKus.rk-career{bottom:80px}#rehberKus .rk-label{display:none}#rehberKus .rk-toggle{padding:3px;min-height:50px}#rehberKus .rk-owl{width:47px;height:47px}#rehberKus .rk-panel{max-height:min(60vh,320px)}}
+@media(max-width:650px){#rehberKus{right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom))}#rehberKus.rk-career{bottom:80px}#rehberKus .rk-label{display:none}#rehberKus .rk-toggle{padding:3px;min-height:50px}#rehberKus .rk-owl{width:52px;height:52px}#rehberKus .rk-panel{max-height:min(60vh,320px)}}
 @media(prefers-reduced-motion:reduce){#rehberKus .rk-toggle,#rehberKus .rk-toggle:hover,#rehberKus .rk-owl,#rehberKus .rk-wing,#rehberKus .rk-toggle:hover .rk-wing,#rehberKus .rk-eyes{animation:none;transition:none;transform:none}}
 @media print{#rehberKus{display:none!important}}
-</style><aside id="rehberKus" aria-label="Rehber Kuş hızlı erişim" hidden>
-<button type="button" class="rk-toggle" id="rkToggle" aria-label="Rehber Kuş hızlı erişim menüsünü aç" aria-expanded="false" aria-controls="rkPanel">
-<svg class="rk-owl" viewBox="0 0 72 72" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-<ellipse cx="35" cy="65" rx="24" ry="4" fill="#0b1730" opacity=".55"/>
-<path d="M25 58v8m16-8v8" stroke="#e8c77f" stroke-width="5" stroke-linecap="round"/>
-<path d="M12 38C2 44 5 58 18 56l8-9z" fill="#921b3e" stroke="#e8c77f" stroke-width="1.5"/>
-<ellipse cx="34" cy="45" rx="24" ry="21" fill="#344c7b" stroke="#e8c77f" stroke-width="1.5"/>
-<ellipse cx="34" cy="47" rx="16" ry="14" fill="#fff2db"/>
-<path d="M12 30V11l15 9m28 10V11L41 20" fill="#344c7b" stroke="#e8c77f" stroke-width="2" stroke-linejoin="round"/>
-<ellipse cx="34" cy="29" rx="26" ry="23" fill="#344c7b" stroke="#e8c77f" stroke-width="1.5"/>
-<path d="M34 22c-14-14-25-2-21 11 4 12 16 15 21 7 5 8 17 5 21-7 4-13-7-25-21-11Z" fill="#fff3dd"/>
-<g class="rk-eyes"><circle cx="24" cy="29" r="9.5" fill="#fff"/><circle cx="44" cy="29" r="9.5" fill="#fff"/><circle cx="25" cy="30" r="5.6" fill="#14254b"/><circle cx="43" cy="30" r="5.6" fill="#14254b"/><circle cx="27" cy="27.5" r="2" fill="#fff"/><circle cx="45" cy="27.5" r="2" fill="#fff"/></g>
-<path d="m29 36 5-4 5 4-5 7Z" fill="#d89a35"/>
-<ellipse cx="17" cy="38" rx="3.6" ry="1.8" fill="#e4a1a4"/><ellipse cx="51" cy="38" rx="3.6" ry="1.8" fill="#e4a1a4"/>
-<path d="M17 47q17 7 34 0L48 55q-14 5-28 0Z" fill="#921b3e"/><path d="m43 54 6 1-1 11-8-3Z" fill="#921b3e" stroke="#e8c77f" stroke-width="1.2"/>
-<g class="rk-wing"><path d="M50 52c9-4 15-11 16-20 6 2 7 9 4 15-4 10-12 14-20 10Z" fill="#921b3e" stroke="#e8c77f" stroke-width="1.5" stroke-linejoin="round"/><path d="m60 43 8-3" stroke="#d96b79" stroke-width="1.5" stroke-linecap="round"/></g>
+</style><aside id="rehberKus" aria-label="Leblebi Rehber hızlı erişim" hidden>
+<button type="button" class="rk-toggle" id="rkToggle" aria-label="Leblebi Rehber hızlı erişim menüsünü aç" aria-expanded="false" aria-controls="rkPanel">
+<svg class="rk-owl" viewBox="0 0 80 80" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs><radialGradient id="leblebiGold" cx=".31" cy=".23" r=".85"><stop offset="0" stop-color="#fff2b1"/><stop offset=".56" stop-color="#f6c765"/><stop offset="1" stop-color="#d69a37"/></radialGradient></defs>
+<ellipse cx="39" cy="76" rx="28" ry="3" fill="#09162b" opacity=".55"/>
+<path d="M28 61v9m18-9v9" stroke="#d69a37" stroke-width="5" stroke-linecap="round"/>
+<path d="M27 70c-6-2-9 1-9 4h14v-4m14 0c6-2 10 1 10 4H43v-4" fill="#344c7b" stroke="#e8c77f" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M16 47C9 46 5 51 8 56l10 4" fill="none" stroke="#d69a37" stroke-width="7" stroke-linecap="round"/>
+<path d="M12 26C13 14 23 8 33 9c7-5 14-4 23 0 4 1 7-1 11-4 1 7-3 11-4 16 6 6 9 15 6 25-3 11-11 19-22 22-15 3-28 0-36-11C5 48 6 36 12 26Z" fill="url(#leblebiGold)" stroke="#a96324" stroke-width="2" stroke-linejoin="round"/>
+<path d="M24 15q-8 5-10 13m40-14q-7 0-12 4" fill="none" stroke="#fff4bd" stroke-width="2.5" stroke-linecap="round" opacity=".9"/>
+<path d="M57 13q-9 8-8 10m-35 24q6-1 8 5" fill="none" stroke="#c17f33" stroke-width="1.8" stroke-linecap="round" opacity=".75"/>
+<g fill="#b47a31" opacity=".62"><circle cx="21" cy="22" r="1.6"/><circle cx="30" cy="15" r="1.2"/><circle cx="35" cy="25" r="1.4"/><circle cx="55" cy="26" r="1.5"/><circle cx="59" cy="33" r="1.2"/><circle cx="14" cy="36" r="1.3"/><circle cx="52" cy="46" r="1.3"/><circle cx="62" cy="44" r="1.1"/><circle cx="22" cy="55" r="1.4"/><circle cx="55" cy="56" r="1.2"/></g>
+<g class="rk-eyes"><ellipse cx="27" cy="33" rx="8.7" ry="11" fill="#fffcf0"/><ellipse cx="46" cy="33" rx="8.7" ry="11" fill="#fffcf0"/><circle cx="29" cy="34" r="5.7" fill="#14254b"/><circle cx="45" cy="34" r="5.7" fill="#14254b"/><circle cx="31" cy="31" r="2" fill="#fff"/><circle cx="47" cy="31" r="2" fill="#fff"/></g>
+<path d="M30 45q6.8 8.8 14.1 0" fill="#733f24" stroke="#733f24" stroke-width="1.8" stroke-linejoin="round"/><path d="M33 47q4.5 1.8 8.2 0" stroke="#fff8db" stroke-width="1.9" stroke-linecap="round"/>
+<ellipse cx="19" cy="43" rx="4.6" ry="2.5" fill="#e89a76" opacity=".87"/><ellipse cx="55" cy="43" rx="4.6" ry="2.5" fill="#e89a76" opacity=".87"/>
+<path d="M19 53q18 6 38 0l-2 8q-16 7-32 0Z" fill="#921b3e" stroke="#741633" stroke-width="1.2"/><path d="M48 60l8-1-2 14-9-3Z" fill="#14254b" stroke="#e8c77f" stroke-width="1.2"/>
+<text x="38" y="60.7" fill="#fff6d9" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="6.5">TAAL</text>
+<g transform="rotate(-9 15 57)"><rect x="4" y="48" width="22" height="23" rx="3" fill="#14254b" stroke="#fff2d0" stroke-width="1.6"/><path d="M8 50h14v16H8Z" fill="#f6f0dc"/><path d="M11 54h8m-8 4h8m-8 4h5" stroke="#921b3e" stroke-width="1.5" stroke-linecap="round"/><path d="M7 50v16" stroke="#e8c77f" stroke-width="2"/><circle cx="26" cy="59" r="3.6" fill="#efbf56" stroke="#a96324"/></g>
+<g class="rk-wing"><path d="M62 51q10-5 11-17" fill="none" stroke="#e2a741" stroke-width="6" stroke-linecap="round"/><path d="M71 38q-4-3-4-7m5 5 3-6m-1 8 5-3" fill="none" stroke="#f4cb72" stroke-width="3.5" stroke-linecap="round"/><circle cx="72.8" cy="36" r="4.7" fill="#f4cb72" stroke="#ab702b" stroke-width="1"/></g>
 </svg>
-<span class="rk-label">Rehber Kuş<small>Birlikte keşfedelim</small></span>
+<span class="rk-label">Leblebi Rehber<small>Tavşanlı’dan selam!</small></span>
 </button>
 <div class="rk-panel" id="rkPanel" hidden>
-<div class="rk-panel-head"><strong>🦉 Rehber Kuş</strong><button type="button" class="rk-close" id="rkClose" aria-label="Hızlı erişim menüsünü kapat">×</button></div>
-<p class="rk-greeting">Merhaba! Bugün hedeflerin için ne yapmak istersin?</p>
+<div class="rk-panel-head"><strong>🌟 Leblebi Rehber</strong><button type="button" class="rk-close" id="rkClose" aria-label="Hızlı erişim menüsünü kapat">×</button></div>
+<p class="rk-greeting">Tavşanlı’dan selam! Bugün hedeflerin için ne yapmak istersin?</p>
 <a class="rk-link" href="?sayfa=meslek"><span aria-hidden="true">🎓</span> Mesleğini keşfet</a>
 <a class="rk-link" href="yks-planlayicim.html"><span aria-hidden="true">📅</span> YKS Planlayıcım</a>
 <a class="rk-link" href="?sayfa=cevap"><span aria-hidden="true">✓</span> Deneme cevap anahtarları</a>
 <a class="rk-link" href="?sayfa=randevu"><span aria-hidden="true">💬</span> Rehberlik servisi</a>
 </div></aside><script id="rehber-kus-script">(()=>{const root=document.getElementById('rehberKus'),toggle=document.getElementById('rkToggle'),panel=document.getElementById('rkPanel'),close=document.getElementById('rkClose');
-function setOpen(open,focus=false){panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Rehber Kuş hızlı erişim menüsünü kapat':'Rehber Kuş hızlı erişim menüsünü aç');if(focus)toggle.focus()}
+function setOpen(open,focus=false){panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Leblebi Rehber hızlı erişim menüsünü kapat':'Leblebi Rehber hızlı erişim menüsünü aç');if(focus)toggle.focus()}
 function updateRoute(){const active=document.querySelector('.portal-view:not([hidden])');const page=active?.dataset.page||'ana';root.hidden=['anket','envanter'].includes(page);root.classList.toggle('rk-career',page==='meslek');setOpen(false)}
 toggle.addEventListener('click',()=>setOpen(panel.hidden));close.addEventListener('click',()=>setOpen(false,true));document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!root.contains(e.target))setOpen(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){setOpen(false,true)}});window.addEventListener('popstate',updateRoute);window.addEventListener('hashchange',updateRoute);updateRoute()})();</script></body></html>
