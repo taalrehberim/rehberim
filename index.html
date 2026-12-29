@@ -89,8 +89,8 @@ mobile.addEventListener('change',()=>setMenu(false));window.addEventListener('ha
 @media(max-width:650px){#rehberKus{right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom))}#rehberKus.rk-career{bottom:80px}#rehberKus .rk-label{display:none}#rehberKus .rk-toggle{padding:3px;min-height:50px}#rehberKus .rk-owl{width:52px;height:52px}#rehberKus .rk-panel{max-height:min(60vh,320px)}}
 @media(prefers-reduced-motion:reduce){#rehberKus .rk-toggle,#rehberKus .rk-toggle:hover,#rehberKus .rk-owl,#rehberKus .rk-wing,#rehberKus .rk-toggle:hover .rk-wing,#rehberKus .rk-eyes{animation:none;transition:none;transform:none}}
 @media print{#rehberKus{display:none!important}}
-</style><aside id="rehberKus" aria-label="Leblebi Rehber hızlı erişim" hidden>
-<button type="button" class="rk-toggle" id="rkToggle" aria-label="Leblebi Rehber hızlı erişim menüsünü aç" aria-expanded="false" aria-controls="rkPanel">
+</style><aside id="rehberKus" aria-label="REHBERİM hızlı erişim" hidden>
+<button type="button" class="rk-toggle" id="rkToggle" aria-label="REHBERİM hızlı erişim menüsünü aç" aria-expanded="false" aria-controls="rkPanel">
 <svg class="rk-owl" viewBox="0 0 80 80" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs><radialGradient id="leblebiGold" cx=".31" cy=".23" r=".85"><stop offset="0" stop-color="#fff2b1"/><stop offset=".56" stop-color="#f6c765"/><stop offset="1" stop-color="#d69a37"/></radialGradient></defs>
 <ellipse cx="39" cy="76" rx="28" ry="3" fill="#09162b" opacity=".55"/>
@@ -109,16 +109,16 @@ mobile.addEventListener('change',()=>setMenu(false));window.addEventListener('ha
 <g transform="rotate(-9 15 57)"><rect x="4" y="48" width="22" height="23" rx="3" fill="#14254b" stroke="#fff2d0" stroke-width="1.6"/><path d="M8 50h14v16H8Z" fill="#f6f0dc"/><path d="M11 54h8m-8 4h8m-8 4h5" stroke="#921b3e" stroke-width="1.5" stroke-linecap="round"/><path d="M7 50v16" stroke="#e8c77f" stroke-width="2"/><circle cx="26" cy="59" r="3.6" fill="#efbf56" stroke="#a96324"/></g>
 <g class="rk-wing"><path d="M62 51q10-5 11-17" fill="none" stroke="#e2a741" stroke-width="6" stroke-linecap="round"/><path d="M71 38q-4-3-4-7m5 5 3-6m-1 8 5-3" fill="none" stroke="#f4cb72" stroke-width="3.5" stroke-linecap="round"/><circle cx="72.8" cy="36" r="4.7" fill="#f4cb72" stroke="#ab702b" stroke-width="1"/></g>
 </svg>
-<span class="rk-label">Leblebi Rehber<small>Tavşanlı’dan selam!</small></span>
+<span class="rk-label">REHBERİM<small>Hızlı erişim</small></span>
 </button>
 <div class="rk-panel" id="rkPanel" hidden>
-<div class="rk-panel-head"><strong>🌟 Leblebi Rehber</strong><button type="button" class="rk-close" id="rkClose" aria-label="Hızlı erişim menüsünü kapat">×</button></div>
+<div class="rk-panel-head"><strong>🌟 REHBERİM</strong><button type="button" class="rk-close" id="rkClose" aria-label="Hızlı erişim menüsünü kapat">×</button></div>
 <p class="rk-greeting">Tavşanlı’dan selam! Bugün hedeflerin için ne yapmak istersin?</p>
 <a class="rk-link" href="?sayfa=meslek"><span aria-hidden="true">🎓</span> Mesleğini keşfet</a>
 <a class="rk-link" href="yks-planlayicim.html"><span aria-hidden="true">📅</span> YKS Planlayıcım</a>
 <a class="rk-link" href="?sayfa=cevap"><span aria-hidden="true">✓</span> Deneme cevap anahtarları</a>
 <a class="rk-link" href="?sayfa=randevu"><span aria-hidden="true">💬</span> Rehberlik servisi</a>
 </div></aside><script id="rehber-kus-script">(()=>{const root=document.getElementById('rehberKus'),toggle=document.getElementById('rkToggle'),panel=document.getElementById('rkPanel'),close=document.getElementById('rkClose');
-function setOpen(open,focus=false){panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Leblebi Rehber hızlı erişim menüsünü kapat':'Leblebi Rehber hızlı erişim menüsünü aç');if(focus)toggle.focus()}
+function setOpen(open,focus=false){panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'REHBERİM hızlı erişim menüsünü kapat':'REHBERİM hızlı erişim menüsünü aç');if(focus)toggle.focus()}
 function updateRoute(){const active=document.querySelector('.portal-view:not([hidden])');const page=active?.dataset.page||'ana';root.hidden=['anket','envanter'].includes(page);root.classList.toggle('rk-career',page==='meslek');setOpen(false)}
 toggle.addEventListener('click',()=>setOpen(panel.hidden));close.addEventListener('click',()=>setOpen(false,true));document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!root.contains(e.target))setOpen(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){setOpen(false,true)}});window.addEventListener('popstate',updateRoute);window.addEventListener('hashchange',updateRoute);updateRoute()})();</script></body></html>
