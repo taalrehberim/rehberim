@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://taalrehberim.github.io/rehberim/</loc></url>
+  <url><loc>https://taalrehberim.github.io/rehberim/?sayfa=sinif</loc></url>
+  <url><loc>https://taalrehberim.github.io/rehberim/?sayfa=meslek</loc></url>
+  <url><loc>https://taalrehberim.github.io/rehberim/?sayfa=kpss</loc></url>
+  <url><loc>https://taalrehberim.github.io/rehberim/?sayfa=derssecimi</loc></url>
+  <url><loc>https://taalrehberim.github.io/rehberim/?sayfa=puan</loc></url>
+  <url><loc>https://taalrehberim.github.io/rehberim/?sayfa=kutuphane</loc></url>
+  <url><loc>https://taalrehberim.github.io/rehberim/?sayfa=arac</loc></url>
+  <url><loc>https://taalrehberim.github.io/rehberim/?sayfa=veli</loc></url>
+  <url><loc>https://taalrehberim.github.io/rehberim/?sayfa=bulten</loc></url>
+  <url><loc>https://taalrehberim.github.io/rehberim/?sayfa=firsatlar</loc></url>
+  <url><loc>https://taalrehberim.github.io/rehberim/?sayfa=pano</loc></url>
+  <url><loc>https://taalrehberim.github.io/rehberim/?sayfa=kaynak</loc></url>
   <url><loc>https://taalrehberim.github.io/rehberim/yks-planlayicim.html</loc></url>
 </urlset>
