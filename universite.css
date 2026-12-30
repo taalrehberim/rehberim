@@ -1,0 +1,45 @@
+/* TAAL Üniversite Rehberi: scoped to this module. */
+#uniPage .uni-hero{background:linear-gradient(115deg,#153b58,#237d79)}
+#uniPage .uni-hero-links{display:flex;gap:16px;flex-wrap:wrap}
+#uniPage .uni-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}
+#uniPage .uni-stats .tile{padding:14px;background:var(--surface);border-color:var(--line)}
+#uniPage .uni-stats strong{display:block;font-size:clamp(24px,4vw,36px);color:var(--accent);line-height:1.15}
+#uniPage .uni-panel h3{margin-top:0}
+#uniPage .uni-filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px}
+#uniPage .uni-filters label{min-width:0;margin:4px 0;font-weight:650}
+#uniPage .uni-filters input,#uniPage .uni-filters select{width:100%;display:block;margin-top:6px;color:var(--ink);background:var(--surface);border:1px solid var(--line);min-height:44px}
+#uniPage .uni-quick,#uniPage .uni-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+#uniPage .uni-quick button,#uniPage .uni-toolbar button,#uniPage .uni-actions button,#uniPage #uniCompareClear,#uniPage #uniMore{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:9px 13px;min-height:42px;font-weight:650}
+#uniPage button[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}
+#uniPage .uni-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#uniPage .uni-card{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0;background:var(--surface)}
+#uniPage .uni-card-head{display:flex;align-items:center;gap:10px}
+#uniPage .uni-emblem{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:var(--bg);font-size:23px;flex-shrink:0}
+#uniPage .uni-badge{font-size:12px;font-weight:750;color:var(--accent)}
+#uniPage .uni-card h4{font-size:17px;line-height:1.35;margin:0;overflow-wrap:anywhere}
+#uniPage .uni-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
+#uniPage .uni-actions button:first-child{background:var(--accent);color:#fff;border-color:var(--accent)}
+#uniPage .uni-actions button{font-size:13px}
+#uniPage #uniMore{display:block;margin:16px auto 0}
+#uniPage #uniMore[hidden],#uniPage #uniCompareClear[hidden]{display:none}
+#uniPage .uni-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:12px 0}
+#uniPage .uni-compare article{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface)}
+#uniPage .uni-compare article h4{margin-top:0;min-height:2.5em}
+#uniPage .uni-compare dl{margin:0}
+#uniPage .uni-compare dt{font-size:12px;color:var(--muted);margin-top:10px}
+#uniPage .uni-compare dd{margin:0;font-weight:600;overflow-wrap:anywhere;white-space:pre-wrap}
+#uniPage .uni-links{display:grid;gap:8px;overflow-wrap:anywhere}
+#uniPage dialog{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;width:min(680px,calc(100% - 24px));max-height:88vh;overflow:auto;padding:24px}
+#uniPage dialog::backdrop{background:#101b36a8}
+#uniPage dialog textarea{background:var(--bg);color:var(--ink);border:1px solid var(--line);min-height:78px}
+#uniPage dialog h3{margin:0 0 8px}
+#uniPage dialog label{font-weight:650}
+#uniPage .uni-note-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#uniPage .uni-note-grid label{margin:5px 0}
+#uniPage .uni-note-grid input{width:100%;display:block;color:var(--ink);background:var(--bg);border:1px solid var(--line)}
+#uniPage .uni-note-grid label:last-child{grid-column:1/-1}
+#uniPage .uni-note-grid textarea{display:block}
+@media(max-width:800px){#uniPage .uni-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#uniPage .uni-filters{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){#uniPage .uni-grid,#uniPage .uni-note-grid{grid-template-columns:1fr}#uniPage .uni-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#uniPage .uni-stats .tile{padding:12px}#uniPage .uni-panel{padding:15px}#uniPage .uni-card{padding:14px}#uniPage .uni-hero-links{gap:8px;font-size:14px}#uniPage .uni-actions button{flex:1 1 auto}}
+
+#abroadPage .abroad-hero{background:linear-gradient(115deg,#163b72,#7653b0)}#abroadPage .abroad-panel h3{margin-top:0}#abroadPage .abroad-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}#abroadPage .abroad-card{padding:18px;border:1px solid var(--line);border-radius:15px;background:var(--surface);min-width:0}#abroadPage .abroad-card h3,#abroadPage .abroad-card h4{margin:0 0 8px}#abroadPage .abroad-school{padding:10px 0;border-top:1px solid var(--line)}#abroadPage .abroad-school small{display:block;color:var(--muted);margin-top:5px}#abroadPage .abroad-warning{padding:12px;border-left:4px solid #b77a24;border-radius:9px;background:var(--bg);color:var(--ink)}#abroadPage .uni-links{display:grid;gap:8px;overflow-wrap:anywhere}#abroadPage .abroad-check{display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid var(--line);padding:10px 0}#abroadPage .abroad-check input{width:20px;height:20px;flex-shrink:0;margin-top:3px}#abroadPage progress{width:100%;accent-color:var(--accent)}#abroadPage .abroad-budget{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#abroadPage .abroad-budget input,#abroadPage select{display:block;width:100%;background:var(--surface);color:var(--ink);border:1px solid var(--line)}#abroadPage article[hidden]{display:none}@media(max-width:650px){#abroadPage .abroad-grid,#abroadPage .abroad-budget{grid-template-columns:1fr}#abroadPage .abroad-card,#abroadPage .abroad-panel{padding:14px}}

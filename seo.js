@@ -15,6 +15,8 @@
     "Meslek Rehberi ve Üniversite Bölümleri | TAAL Rehberim",
     "Üniversite bölümlerini ve meslekleri keşfet; eğitim, beceriler, çalışma alanları ve kamu istihdamı seçeneklerini karşılaştır."
   ],
+  "universite": ["Türkiye Üniversite Rehberi ve Üniversite Karşılaştırma | TAAL Rehberim","81 ilde 208 yükseköğretim kurumunu şehir ve türüne göre araştır. Hedef üniversite listesi oluştur, karşılaştır ve YÖK Atlas kaynaklarını incele."],
+  "yurtdisi": ["Yurt Dışı Üniversite Eğitimi, Başvuru ve YÖK Denklik Rehberi | TAAL Rehberim","İtalya, Polonya, Almanya, Macaristan, Hollanda, Birleşik Krallık ve Avusturya üniversite başvuru ve burs kaynaklarını, YÖK tanıma ve denklik adımlarını incele."],
   "kpss": [
     "KPSS 2026/2 Atama Taban Puanları ve Kadrolar | TAAL Rehberim",
     "KPSS 2026/2 merkezî yerleştirme sonuçlarını bölüm, il, kurum, kadro, eğitim düzeyi ve nitelik koduna göre incele."
