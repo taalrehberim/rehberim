@@ -14,7 +14,7 @@ main{margin-top:-26px;padding-bottom:30px}h2,h3{margin:0 0 8px;font-size:21px}h3
 label{font-weight:650}select,input,button{font:inherit;color:inherit;padding:11px;border-radius:10px;border:1px solid #a9b6cc;background:white;width:100%;min-width:0;margin-top:6px}
 .grade{display:flex;align-items:center;justify-content:space-between;background:#f5f7fb;padding:10px 13px;gap:6px;border-radius:12px}
 .grade input{width:82px;flex:none;text-align:center;margin:0}
-small{display:block;color:#53627c;font-size:14px;font-weight:500}
+small{display:block;color:#53627c;font-size:14px;font-weight:500}#nationalMathNote[hidden]{display:none}
 button{cursor:pointer;font-weight:700;width:auto;padding:12px 20px}
 .primary{background:#90193e;color:white;border-color:#90193e}
 button:hover{filter:brightness(.92)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
@@ -35,6 +35,7 @@ button:hover{filter:brightness(.92)}.actions{display:flex;gap:10px;flex-wrap:wra
 <label>Günlük blok sayısı<select id="count"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
 <label>Blok süresi<select id="duration"><option value="30">30 dakika</option><option value="40" selected>40 dakika</option><option value="50">50 dakika</option></select></label></div>
 <div id="group" aria-live="polite"></div>
+<small id="nationalMathNote" hidden>6 Ocak 2027, 9. sınıf matematik: okul çizelgesinde 3. ders (10.20), MEB kılavuzunda tam gün/sabahçı gruplar için sınav başlangıcı 10.30. Okulun sınav günü yönlendirmesine uy. <a href="https://taal.meb.k12.tr/icerikler/tavsanliataturkanadolulisesi1donem2sinavtakvimi_17977062.html" target="_blank" rel="noopener noreferrer">Okul çizelgesi</a> · <a href="https://www.meb.gov.tr/ulke-geneli-1-donem-2-ortak-yazili-sinavlar-kilavuzu-yayimlandi//haber/42967/tr" target="_blank" rel="noopener noreferrer">MEB duyurusu</a>.</small>
 <small>Okul günlerinde çalışmaya sınavlardan sonra başla. Bloklar arasında 10 dakika mola ver.</small></section>
 <section id="marks" hidden><h2>2. İlk yazılı notlarını gir</h2><p>Her ders için 0–100 arasında bir not yaz. Bilmediğin notu boş bırakabilirsin. Boş alanlar orta öncelikle değerlendirilir.</p>
 <div class="grid" id="list"></div>
@@ -71,13 +72,14 @@ initial();
 let exams=[];
 function change(){
  document.getElementById("start").setCustomValidity('');
- const item=classes[$('branch').value];
+ const item=classes[$('branch').value],is9=$('branch').value.startsWith('9/');
+ $('nationalMathNote').hidden=!is9;
  $('marks').hidden=!item;$('plan').hidden=true;$('group').textContent='';$('list').replaceChildren();
  if(!item)return;
  exams=[];
  item.code.replaceAll(' ','').split('').forEach((id,i)=>{
  if(id==='-')return;
- const day=days[Math.floor(i/2)],time=i%2?'14.30':'10.20',name=names[id]+(id==='M'&&$('branch').value.startsWith('9/')?' (ülke geneli)':'');
+ const day=days[Math.floor(i/2)],nationalMath=id==='M'&&is9&&day===6,time=nationalMath?'Okul çizelgesi: 10.20 (3. ders); MEB başlangıç: 10.30':i%2?'14.30':'10.20',name=names[id]+(nationalMath?' (ülke geneli)':'');
  exams.push({id,day,time,name});
  $('list').insertAdjacentHTML('beforeend','<label class="grade"><span><small>'+date(day)+' · '+time+'</small>'+name+'</span><input inputmode="decimal" type="text" maxlength="6" placeholder="—" id="g'+id+'"></label>');
  });
