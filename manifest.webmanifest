@@ -1,0 +1,33 @@
+{
+  "id": "/rehberim/",
+  "name": "TAAL REHBERİM – Dijital Rehberlik Portalı",
+  "short_name": "TAAL REHBERİM",
+  "description": "Tavşanlı Atatürk Anadolu Lisesi öğrencileri, velileri ve öğretmenleri için rehberlik portalı.",
+  "lang": "tr",
+  "dir": "ltr",
+  "start_url": "/rehberim/",
+  "scope": "/rehberim/",
+  "display": "standalone",
+  "background_color": "#f4f5f8",
+  "theme_color": "#14254b",
+  "icons": [
+    {
+      "src": "app-icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "app-icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "app-icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

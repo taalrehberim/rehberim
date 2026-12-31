@@ -1,0 +1,13 @@
+#taalInstallCard[hidden],#taalInstallGuide[hidden]{display:none!important}
+#taalInstallCard{display:flex;flex-wrap:wrap;gap:13px;align-items:center;justify-content:space-between;padding:14px 18px;background:var(--surface,#fff);border:1px solid var(--line,#dbe1ec);border-radius:17px;margin:0 0 15px;box-shadow:0 4px 16px #14254b0c}
+#taalInstallCard .pwa-copy{display:flex;align-items:center;gap:12px;flex:1;min-width:min(245px,100%)}
+#taalInstallCard img{width:52px;height:52px;border-radius:13px;flex:none}
+#taalInstallCard strong{display:block;font-size:17px;line-height:1.3;color:var(--ink,#172849)}
+#taalInstallCard small{display:block;font-size:13px;color:var(--muted,#5c6575)}
+#taalInstallButton{background:#14254b!important;color:white!important;border:1px solid #e8c77f;border-radius:12px;font-size:14px;font-weight:750;padding:12px 16px;min-height:44px;flex:none}
+#taalInstallButton:focus-visible{outline:3px solid #e8c77f;outline-offset:3px}
+#taalInstallGuide{flex:0 0 100%;background:var(--bg,#f4f5f8);color:var(--ink,#172849);border-radius:12px;padding:12px 16px;font-size:14px}
+#taalInstallGuide p{margin:7px 0}#taalInstallStatus:empty{display:none}
+@media(max-width:560px){#taalInstallCard{padding:12px;gap:10px}#taalInstallButton{width:100%}}
+@media(display-mode:standalone){#taalInstallCard{display:none!important}}
+@media print{#taalInstallCard{display:none!important}}
