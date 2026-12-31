@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Yazılı Planım | TAAL Dijital Rehberlik Portalı</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5fa;color:#192948;font:16px/1.45 system-ui,sans-serif}
+main,header div{width:min(940px,92%);margin:auto}header{background:#14254b;color:white;padding:18px 0 38px;border-top:5px solid #efc76c}
+a{color:inherit;font-weight:650}header a{color:#ffda86;text-decoration:none}h1{font-size:clamp(30px,5vw,44px);margin:18px 0 0;letter-spacing:-1px}p{margin:6px 0 12px}header p{color:#e4eaf9}
+section,article{background:white;border:1px solid #dbe1ec;border-radius:18px;padding:clamp(15px,3vw,26px);margin:16px 0}
+main{margin-top:-26px;padding-bottom:30px}h2,h3{margin:0 0 8px;font-size:21px}h3{font-size:18px}
+.settings,.grid,.tasks{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+label{font-weight:650}select,input,button{font:inherit;color:inherit;padding:11px;border-radius:10px;border:1px solid #a9b6cc;background:white;width:100%;min-width:0;margin-top:6px}
+.grade{display:flex;align-items:center;justify-content:space-between;background:#f5f7fb;padding:10px 13px;gap:6px;border-radius:12px}
+.grade input{width:82px;flex:none;text-align:center;margin:0}
+small{display:block;color:#53627c;font-size:14px;font-weight:500}
+button{cursor:pointer;font-weight:700;width:auto;padding:12px 20px}
+.primary{background:#90193e;color:white;border-color:#90193e}
+button:hover{filter:brightness(.92)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+#group,.exam{color:#00685f;font-weight:700;margin:8px 0}
+.task{font-weight:400;padding:12px;background:#f4f6fb;border-radius:12px;font-size:14px;overflow-wrap:anywhere}
+.task strong{display:block;margin:6px 0 2px}.task:has(:checked){background:#dff5eb}
+[type=checkbox]{width:19px;height:19px;margin:0 6px 0 0;vertical-align:middle;accent-color:#007569}
+.task b{font-size:13px;color:#871737}#plan{outline:none}article{break-inside:avoid}summary{cursor:pointer}
+@page{size:A4 portrait;margin:10mm}
+@media print{header,form,.actions,details,#progress,footer{display:none}body{background:white;font-size:10pt;color:black}main{margin:0;width:100%;padding:0}section,article{margin:0 0 6px;padding:6px;border-radius:4px}h3,.exam{display:inline;font-size:10pt;margin-right:8px}.tasks{grid-template-columns:repeat(3,1fr);gap:4px}.task{font-size:9pt;padding:4px;line-height:1.23;border:1px solid #ccc}.task b{font-size:8pt}.task strong{margin:1px 0}[type=checkbox]{height:12px;width:12px}#plan{display:block}#plan[hidden]{display:none}}
+</style></head>
+<body><header><div><a href="./">← TAAL Dijital Rehberlik Portalı</a>
+<h1>Yazılı Planım</h1><p>2026–2027 · 1. dönem 2. yazılılar · 4–12 Ocak 2027</p></div></header>
+<main><form autocomplete="off">
+<section><h2>1. Sınıfını ve çalışma düzenini seç</h2>
+<div class="settings"><label>Sınıf ve şube<select id="branch" required><option value="">Şubeni seç</option></select></label>
+<label>İlk çalışma günü<input id="start" type="date" min="2026-12-31" max="2027-01-12" required></label>
+<label>Günlük blok sayısı<select id="count"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+<label>Blok süresi<select id="duration"><option value="30">30 dakika</option><option value="40" selected>40 dakika</option><option value="50">50 dakika</option></select></label></div>
+<div id="group" aria-live="polite"></div>
+<small>Okul günlerinde çalışmaya sınavlardan sonra başla. Bloklar arasında 10 dakika mola ver.</small></section>
+<section id="marks" hidden><h2>2. İlk yazılı notlarını gir</h2><p>Her ders için 0–100 arasında bir not yaz. Bilmediğin notu boş bırakabilirsin. Boş alanlar orta öncelikle değerlendirilir.</p>
+<div class="grid" id="list"></div>
+<p><small>Adın ve okul numaran istenmez. Notların yalnızca bu sayfada işlenir, sunucuya gönderilmez. Sayfayı kapatmadan önce planını PDF olarak kaydedebilirsin.</small></p>
+<div class="actions"><button class="primary">Programımı oluştur ↓</button><button id="clear" type="button">Temizle</button></div></section></form>
+<div id="plan" hidden tabindex="-1"></div>
+<footer><small>Tavşanlı Atatürk Anadolu Lisesi · Rehberlik Servisi</small></footer></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), form=document.querySelector('form');
+const names={
+ F:'Fizik',Q:'Seçmeli Kur’an-ı Kerim',B:'Biyoloji',T:'Tarih',M:'Matematik',A:'Almanca',K:'Kimya',C:'Coğrafya',D:'Din Kültürü ve Ahlak Bilgisi',E:'Türk Dili ve Edebiyatı',Y:'Yabancı Dil',P:'Seçmeli Proje Tasarımı ve Uygulamaları',S:'Sağlık Bilgisi ve Trafik Kültürü',G:'Seçmeli Adabımuaşeret',L:'Felsefe',I:'Seçmeli İslam Bilim Tarihi',V:'Seçmeli Bilişim Teknolojileri ve Yazılım',H:'Seçmeli Hz. Peygamberin Hayatı',
+ f:'Seçmeli Fizik',b:'Seçmeli Biyoloji',k:'Seçmeli Kimya',d:'Seçmeli Temel Dinî Bilgiler',p:'Psikoloji',s:'Seçmeli Sosyal Bilim Çalışmaları',u:'Seçmeli Türk Kültür ve Medeniyet Tarihi',m:'Temel Matematik',c:'Seçmeli Coğrafya',r:'T.C. İnkılap Tarihi ve Atatürkçülük',a:'Seçmeli Türk Sosyal Hayatında Aile',e:'Seçmeli Türk Dili ve Edebiyatı',t:'Seçmeli Tarih',x:'Seçmeli Klasik Ahlak Metinleri',z:'Seçmeli Çağdaş Türk ve Dünya Tarihi'
+};
+// Her günün iki hücresi sırasıyla 10.20 ve 14.30. Tire boş oturumdur.
+const groups=[
+ [9,'ABCD','','FQ BT MA KC DE YP SG'],
+ [10,'ABCDEF','','FL BT IA KC DE YV MH'],
+ [11,'ABC','Sayısal','fL bT -A kd DE Y- M-'],
+ [11,'DE','Eşit Ağırlık','pL sT uA mc DE Y- M-'],
+ [11,'F','Dil','-L -T uA mc DE Y- --'],
+ [12,'AFG','Sayısal','-f br aA k- DE Y- M-'],
+ [12,'BCE','Eşit Ağırlık','-e tr xA zc DE Y- M-'],
+ [12,'D','Dil','-- -r xA mc DE Y- --']
+];
+const classes={};
+for(const [grade,letters,track,code] of groups)for(const letter of letters)classes[grade+'/'+letter]={track,code};
+Object.keys(classes).sort((a,b)=>a.localeCompare(b,'tr',{numeric:true})).forEach(key=>$('branch').add(new Option(key,key)));
+const days=[4,5,6,7,8,11,12],today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul'}).format(new Date());
+function iso(i){return new Date(Date.UTC(2027,0,i)).toISOString().slice(0,10)}
+function date(i){return new Date(iso(i)+'T12:00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'short'})}
+function initial(){ $('start').value=today<iso(0)||today>iso(12)?iso(0):today }
+initial();
+let exams=[];
+function change(){
+ document.getElementById("start").setCustomValidity('');
+ const item=classes[$('branch').value];
+ $('marks').hidden=!item;$('plan').hidden=true;$('group').textContent='';$('list').replaceChildren();
+ if(!item)return;
+ exams=[];
+ item.code.replaceAll(' ','').split('').forEach((id,i)=>{
+ if(id==='-')return;
+ const day=days[Math.floor(i/2)],time=i%2?'14.30':'10.20',name=names[id]+(id==='M'&&$('branch').value.startsWith('9/')?' (ülke geneli)':'');
+ exams.push({id,day,time,name});
+ $('list').insertAdjacentHTML('beforeend','<label class="grade"><span><small>'+date(day)+' · '+time+'</small>'+name+'</span><input inputmode="decimal" type="text" maxlength="6" placeholder="—" id="g'+id+'"></label>');
+ });
+ $('group').textContent=[$('branch').value,item.track,exams.length+' sınav','Son sınav '+date(exams.at(-1).day)].filter(Boolean).join(' · ');
+}
+$('branch').onchange=change;
+form.oninput=e=>{e.target.setCustomValidity('');$('plan').hidden=true};
+$('clear').onclick=()=>{form.reset();initial();change();$('branch').focus()};
+function task(id,n,short){
+ const sets='MmFfKk'.includes(id)?['Çözümlü örneği incele, benzer soruları kendin çöz.','Süre tutarak karma soru çöz.','Yanlışlarını çözümü kapatarak tekrar çöz.']:
+ 'AY'.includes(id)?['Kelimeleri hatırla, cümlede kullan.','Kısa metin oku, soruları cevapla.','Dil bilgisi hatalarını düzelt.']:
+ 'TtruzI'.includes(id)?['Olayları sırala, neden ve sonuçlarını yaz.','Kişi ve olayları eşleştir.','Kısa cevaplı sorularla kendini sına.']:
+ 'CcBb'.includes(id)?['Şema veya görseli deftere bakmadan açıkla.','Kavramları karşılaştır, örnek ver.','Karma soruları çöz, hatalarını düzelt.']:
+ 'Ee'.includes(id)?['Metinleri tür ve özellikleriyle eşleştir.','Bir metni incele, soruları yazılı yanıtla.','Karıştırdığın terimleri örneklerle açıkla.']:
+ ['Kavramları kendi cümlelerinle açıkla.','Örnek olayları kavramlarla eşleştir.','Notsuz mini yazılı yap, cevaplarını kontrol et.'];
+ return short?'Özeti tara, 3 soruyu notsuz yanıtla.':sets[n%sets.length]
+}
+// Yarım bloklarla kısa tekrarları birleştir. Ertesi günün sınavlarına önce yer ayır.
+function schedule(list,start,count){
+ const rows=[],last=list.at(-1).day;
+ const pool=list.map(e=>{
+ const light='sGuadHxQPSI'.includes(e.id),hard='MmFfKk'.includes(e.id);
+ const grade=e.grade??70;
+ return {...e,used:0,weight:(hard?1.55:light ? 0.58:1)*(1+(100-grade)/35+(grade<50?1:0)),cap:light&&grade>=85?1:light&&grade>=65?3:Infinity}
+ });
+ for(let day=start;day<=last;day++){
+ const units=[],future=pool.filter(e=>e.day>day);
+ for(const e of future)e.now=0;
+ function add(e,n){for(let k=0;k<n;k++){units.push(e);e.now++;e.used++}}
+ const tomorrow=future.filter(e=>e.day===day+1).sort((a,b)=>b.weight-a.weight);
+ for(const e of tomorrow)add(e,1);
+ for(const e of tomorrow)if(units.length<count*2&&e.used<e.cap)add(e,1);
+ while(units.length<count*2&&future.length){
+ const score=e=>e.weight/((e.day-day)**.93*(1+e.used*.26)*(1+e.now*.42));
+ const available=future.filter(e=>e.used<e.cap-(e.day>day+1?1:0));
+ if(!available.length)break;
+ const best=available.sort((a,b)=>score(b)-score(a))[0];
+ add(best,Math.min(2,count*2-units.length,best.cap-best.used-(best.day>day+1?1:0)));
+ }
+ const parts=[];
+ for(const e of new Set(units)){
+ for(let i=0;i<e.now;i+=2)parts.push({e,size:Math.min(2,e.now-i)})
+ }
+ parts.sort((a,b)=>b.size-a.size);
+ const blocks=[];
+ while(parts.length){const a=parts.shift();blocks.push(a.size===1&&parts.length?[a,parts.shift()]:[a])}
+ rows.push({day,blocks,today:list.filter(e=>e.day===day)})
+ }
+ return rows
+}
+form.onsubmit=event=>{
+ event.preventDefault();
+ for(const e of exams){
+ const input=$('g'+e.id),v=input.value.trim().replace(',','.');
+ if(v&&(!/^\d{1,3}(\.\d{1,2})?$/.test(v)||Number(v)>100)){input.setCustomValidity('0 ile 100 arasında bir not gir. Örneğin 73,75');input.reportValidity();return}
+ e.grade=v?Number(v):null;
+ }
+ const start=Math.round(($('start').valueAsNumber-Date.UTC(2026,11,31))/86400000);
+ if(start>exams.at(-1).day){$('start').setCustomValidity('Bu şubenin sınavları seçtiğin tarihten önce bitiyor.');$('start').reportValidity();return}
+ const count=+$('count').value,duration=+$('duration').value,rows=schedule(exams,start,count),seen={},minutes={};
+ const body=rows.map(({day,today,blocks})=>{
+ let html='<article><h3>'+date(day)+'</h3>';
+ if(today.length)html+='<div class="exam">'+today.map(e=>e.time+' · '+e.name).join(' / ')+'</div>';
+ if(!blocks.length)return html+'<p>Sınav öncesi 10 dakika hata notlarını gözden geçir. Son sınavdan sonra dinlen.</p></article>';
+ html+='<div class="tasks">';
+ blocks.forEach((parts,i)=>{
+ html+='<label class="task"><input type="checkbox"><b>'+(i+1)+'. blok · '+parts.reduce((sum,p)=>sum+p.size*duration/2,0)+' dk</b>';
+ for(const {e,size} of parts){
+ const n=seen[e.id]||0;
+ seen[e.id]=n+1;minutes[e.id]=(minutes[e.id]||0)+size*duration/2;
+ html+='<strong>'+e.name+(size===1?' · '+duration/2+' dk':'')+'</strong>'+task(e.id,n,size===1&&e.cap===1);
+ }
+ html+='</label>'
+ });
+ return html+'</div></article>'
+ }).join('');
+ const out=$('plan');
+ out.innerHTML='<section><h2>TAAL · '+$('branch').value+' yazılı çalışma planım</h2><p>'+date(start)+' – '+date(rows.at(-1).day)+' 2027 · Günde en fazla '+count+' × '+duration+' dk · 10 dk mola</p><p>Çalışmalar okul çıkışı içindir. Soruları öğretmeninin açıkladığı konulardan seç.</p><details><summary>Derslere ayrılan süreler nasıl belirlendi?</summary><p>Yaklaşan sınavlara, düşük notlara ve işlem gerektiren derslere daha fazla zaman ayrılır. Yüksek notlu sosyal bilim çalışmaları gibi dersler için kısa tekrar yeterli görülür.</p>'+exams.filter(e=>minutes[e.id]).sort((a,b)=>minutes[b.id]-minutes[a.id]).map(e=>e.name+' · '+minutes[e.id]+' dk').join('<br>')+'</details><div class="actions"><button class="primary" id="print">Yazdır / PDF kaydet</button><button id="back">Notları düzenle</button></div><small id="progress" aria-live="polite"></small></section>'+body;
+ out.hidden=false;
+ $('print').onclick=()=>window.print();$('back').onclick=()=>$('branch').focus();
+ function progress(){const total=out.querySelectorAll('input').length;$('progress').textContent=total?out.querySelectorAll(':checked').length+' / '+total+' blok tamamlandı · İşaretler sayfa yenilenince silinir.':''}
+ out.onchange=progress;progress();out.focus()
+}
+</script></body></html>
